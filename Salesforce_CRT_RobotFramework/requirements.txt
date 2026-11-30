@@ -4,6 +4,10 @@ pandas
 numpy
 openpyxl
 
+#Api automation
+requests
+RESTinstance
+
 ##Static analysis for robotframework
 robotframework-robocop
 json
