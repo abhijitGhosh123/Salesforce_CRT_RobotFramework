@@ -7,6 +7,7 @@ openpyxl
 #Api automation
 requests
 RESTinstance
+dotenv
 
 ##Static analysis for robotframework
 robotframework-robocop
