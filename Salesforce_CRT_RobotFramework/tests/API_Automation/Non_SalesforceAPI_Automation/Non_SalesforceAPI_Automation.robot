@@ -21,16 +21,20 @@ ${get_singleuser_meta_msg}      You are on the shared demo (no personal key), wh
 *** Keywords ***
 
 Read_Json_Body
-    [Arguments]                  ${json_testdata_file_path}      
+    [Documentation]             Reads json file from given path
+    [Arguments]                 ${json_testdata_file_path}
     ${json_filePath}=           Catenate                    SEPARATOR=                  ${CURDIR}${json_testdata_file_path}
     ${json_file_Content}=       Get File                    ${json_filePath}
     ${json_file_Content_json}=                              Evaluate                    json.loads('''${json_file_content}''')    json
-    RETURN               ${json_file_Content_json}         
+    RETURN                      ${json_file_Content_json}
+
 *** Test Cases ***
 TC01_Validate_get_singleuser_details_GET_Request
     [Documentation]             GET request to retrive single user data
     [Tags]                      APIAutomation
     &{headers}=                 Create Dictionary           API_Key=${api_key}
+
+   #Sending GET request    
     ${response}=                GET                         ${base_URL}/api/users/2
     Log                         ${response.json()}          WARN
     Log                         Status Code: ${response.status_code}                    WARN
@@ -53,3 +57,9 @@ TC01_Validate_get_singleuser_details_GET_Request
 TC02_CreateUser_POST_Request
     [Documentation]             POST request to create an user data
     [Tags]                      APIAutomation
+
+    #Reading Json request body file
+    ${request_Body}=            Read_Json_Body              /../../../data/API_data/Non_Salesforce/Post_CreateUser_Request.json
+    
+    #Sending Post request
+     ${response}=                POST                       ${base_URL}/api/users/2
