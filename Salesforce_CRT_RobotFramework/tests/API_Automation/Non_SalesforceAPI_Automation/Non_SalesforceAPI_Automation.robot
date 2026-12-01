@@ -41,4 +41,4 @@ TC01_Validate_get_singleuser_details_GET_Request
     Log              ${json_file_Content_json}           WARN
     Dictionaries Should Be Equal                         ${response.json()}[data]                    ${json_file_Content_json}[data]  
 
-TC02_POST_Request
+TC02_CreateUser_POST_Request
