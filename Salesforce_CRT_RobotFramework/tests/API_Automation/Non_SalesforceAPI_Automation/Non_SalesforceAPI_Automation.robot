@@ -34,4 +34,9 @@ TC01_Validate_get_singleuser_details
     
     #Validating whether actual API response with Json test data 
     
-    ${json_filePath}=          Catenate                        SEPERATOR=        ${EXECDIR}/data/API_data/Non_Salesforce/SingleUser.json        
+    ${json_filePath}=          Catenate                        SEPARATOR=        ${CURDIR}/../../../data/API_data/Non_Salesforce/SingleUser.json        
+    ${json_file_Content}=      Get File                        ${json_filePath}
+    ${json_file_Content_json}=                        Evaluate                   json.loads('''${json_file_content}''')    json
+
+    Log              ${json_file_Content_json}           WARN
+    Dictionaries Should Be Equal                         ${response.json()}[data]                    ${json_file_Content_json}[data]    
