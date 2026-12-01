@@ -18,7 +18,7 @@ ${get_singleuser_meta_msg}      You are on the shared demo (no personal key), wh
 
 
 *** Test Cases ***
-TC01_Validate_get_singleuser_details
+TC01_Validate_get_singleuser_details_GET_Request
     [Documentation]             GET request to retrive single user data
     [Tags]                      APIAutomation
     &{headers}=                 Create Dictionary           API_Key=${api_key}
@@ -34,9 +34,11 @@ TC01_Validate_get_singleuser_details
     
     #Validating whether actual API response with Json test data 
     
-    ${json_filePath}=          Catenate                        SEPARATOR=        ${CURDIR}/../../../data/API_data/Non_Salesforce/SingleUser.json        
+    ${json_filePath}=          Catenate                        SEPARATOR=        ${CURDIR}/../../../data/API_data/Non_Salesforce/Get_SingleUser.json        
     ${json_file_Content}=      Get File                        ${json_filePath}
     ${json_file_Content_json}=                        Evaluate                   json.loads('''${json_file_content}''')    json
 
     Log              ${json_file_Content_json}           WARN
-    Dictionaries Should Be Equal                         ${response.json()}[data]                    ${json_file_Content_json}[data]    
+    Dictionaries Should Be Equal                         ${response.json()}[data]                    ${json_file_Content_json}[data]  
+
+TC02_POST_Request
