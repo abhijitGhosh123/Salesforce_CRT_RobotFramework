@@ -66,8 +66,8 @@ TC02_CreateUser_POST_Request
 
     #Validating the response
     Status Should Be            201
-    Dictionary Should Contain Key                           ${response}                 createdAt
-    Dictionary Should Contain Key                           ${response}                 id
+    Dictionary Should Contain Key                           ${response.json()}          createdAt
+    Dictionary Should Contain Key                           ${response.json()}                 id
 
     #Removing keys from response dictioary , so that response matches with out expected json file
     Remove From Dictionary      ${response}                 id
