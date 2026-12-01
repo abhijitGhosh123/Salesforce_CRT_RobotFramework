@@ -34,7 +34,7 @@ TC01_Validate_get_singleuser_details_GET_Request
     [Tags]                      APIAutomation
     &{headers}=                 Create Dictionary           API_Key=${api_key}
 
-   #Sending GET request    
+    #Sending GET request
     ${response}=                GET                         ${base_URL}/api/users/2
     Log                         ${response.json()}          WARN
     Log                         Status Code: ${response.status_code}                    WARN
@@ -60,6 +60,11 @@ TC02_CreateUser_POST_Request
 
     #Reading Json request body file
     ${request_Body}=            Read_Json_Body              /../../../data/API_data/Non_Salesforce/Post_CreateUser_Request.json
-    
+
     #Sending Post request
-     ${response}=                POST                       ${base_URL}/api/users/2
+    ${response}=                POST                        ${base_URL}/api/users        json=${request_Body}
+     
+    #Validating the response
+    Status Should Be            201
+    Dictionary Should Contain Key                 ${response}       createdAt
+    Dictionary Should Contain Key                 ${response}       id
