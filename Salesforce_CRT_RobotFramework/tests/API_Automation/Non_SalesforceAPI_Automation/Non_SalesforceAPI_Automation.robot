@@ -42,3 +42,5 @@ TC01_Validate_get_singleuser_details_GET_Request
     Dictionaries Should Be Equal                         ${response.json()}[data]                    ${json_file_Content_json}[data]  
 
 TC02_CreateUser_POST_Request
+    [Documentation]             POST request to create an user data
+    [Tags]                      APIAutomation
