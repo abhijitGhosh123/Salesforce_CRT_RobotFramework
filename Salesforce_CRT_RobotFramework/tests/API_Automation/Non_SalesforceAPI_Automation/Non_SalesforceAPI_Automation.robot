@@ -34,7 +34,7 @@ TC01_Validate_get_singleuser_details_GET_Request
     
     #Validating whether actual API response with Json test data 
     
-    ${json_filePath}=          Catenate                        SEPARATOR=        ${CURDIR}/../../../data/API_data/Non_Salesforce/Get_SingleUser.json        
+    ${json_filePath}=          Catenate                        SEPARATOR=        ${CURDIR}/../../../data/API_data/Non_Salesforce/Get_SingleUser_Request.json        
     ${json_file_Content}=      Get File                        ${json_filePath}
     ${json_file_Content_json}=                        Evaluate                   json.loads('''${json_file_content}''')    json
 
