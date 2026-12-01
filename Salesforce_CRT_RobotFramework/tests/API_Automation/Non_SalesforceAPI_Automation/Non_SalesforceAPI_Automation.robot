@@ -71,5 +71,9 @@ TC02_CreateUser_POST_Request
 
     #Removing keys from response dictioary , so that response matches with out expected json file
     Remove From Dictionary      ${response}                 id
-    Remove From Dictionary                         ${response}                 createdAt
-    Remove From Dictionary                        ${response}                  support
+    Remove From Dictionary      ${response}                 createdAt
+    Remove From Dictionary      ${response}                 support
+
+    ${Expected_response}=            Read_Json_Body              /../../../data/API_data/Non_Salesforce/Post_CreateUser_Response.json
+
+    Dictionaries Should Be Equal                        ${response}         ${Expected_response}               
