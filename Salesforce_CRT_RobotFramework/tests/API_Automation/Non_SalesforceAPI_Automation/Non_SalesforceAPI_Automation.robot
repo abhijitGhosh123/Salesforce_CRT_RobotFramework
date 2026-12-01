@@ -1,21 +1,20 @@
 *** Settings ***
 Library                         RequestsLibrary
+Library                         OperatingSystem
 Library                         JSONLibrary
 Library                         JsonValidator
 Library                         JSONSchemaLibrary
 Library                         XML
 Library                         Collections
 
+
 # Suite Setup
 # Suite Teardown
 
 *** Variables ***
-${base_URL}                     https://reqres.in           #Hardcoded and exposed for now (WIP)
-${api_key}                      free_user_349aROkgnhg7JAIL1cPkXO0NILg
+${base_URL}                     https://reqres.in           
+${api_key}                      free_user_349aROkgnhg7JAIL1cPkXO0NILg #Hardcoded and exposed for now (WIP)
 ${get_singleuser_meta_msg}      You are on the shared demo (no personal key), which has a low daily limit. A free account gives you your own key with 250 requests a day, plus request logs and your own collections.
-
-*** Keywords ***
-Create a Session 
 
 
 *** Test Cases ***
@@ -32,3 +31,7 @@ TC01_Validate_get_singleuser_details
     Log                         ${response.elapsed}         WARN
 
     Should Be Equal As Strings                              ${response.json()}[_meta][message]    ${get_singleuser_meta_msg}
+    
+    #Validating whether actual API response with Json test data 
+    
+    ${json_filePath}=          Catenate                        SEPERATOR=        ${EXECDIR}/data/API_data/Non_Salesforce/SingleUser.json        
