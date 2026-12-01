@@ -25,7 +25,7 @@ Read_Json_Body
     ${json_filePath}=           Catenate                    SEPARATOR=                  ${CURDIR}${json_testdata_file_path}
     ${json_file_Content}=       Get File                    ${json_filePath}
     ${json_file_Content_json}=                              Evaluate                    json.loads('''${json_file_content}''')    json
-
+    RETURN               ${json_file_Content_json}         
 *** Test Cases ***
 TC01_Validate_get_singleuser_details_GET_Request
     [Documentation]             GET request to retrive single user data
