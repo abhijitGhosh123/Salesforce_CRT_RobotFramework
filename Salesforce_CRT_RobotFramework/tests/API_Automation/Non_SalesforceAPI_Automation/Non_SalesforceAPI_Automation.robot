@@ -62,9 +62,14 @@ TC02_CreateUser_POST_Request
     ${request_Body}=            Read_Json_Body              /../../../data/API_data/Non_Salesforce/Post_CreateUser_Request.json
 
     #Sending Post request
-    ${response}=                POST                        ${base_URL}/api/users        json=${request_Body}
-     
+    ${response}=                POST                        ${base_URL}/api/users       json=${request_Body}
+
     #Validating the response
     Status Should Be            201
-    Dictionary Should Contain Key                 ${response}       createdAt
-    Dictionary Should Contain Key                 ${response}       id
+    Dictionary Should Contain Key                           ${response}                 createdAt
+    Dictionary Should Contain Key                           ${response}                 id
+
+    #Removing keys from response dictioary , so that response matches with out expected json file
+    Remove From Dictionary      ${response}                 id
+    Remove From Dictionary                         ${response}                 createdAt
+    Remove From Dictionary                        ${response}                  support
