@@ -1,0 +1,24 @@
+#Salesforce 
+simple-salesforce
+pandas
+numpy
+openpyxl
+
+#Api automation
+requests
+RESTinstance
+dotenv
+
+##Static analysis for robotframework
+robotframework-robocop
+json
+
+##Org Intelligence layer 
+requests
+Py JWT
+cryptography
+python-dotenv
+
+##AI Evals
+ragas
+deepeval
