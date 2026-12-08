@@ -1,0 +1,22 @@
+# Salesforce
+simple-salesforce
+pandas
+numpy
+openpyxl
+
+# API Automation
+requests
+RESTinstance
+
+# Robot Framework
+robotframework
+robotframework-robocop
+
+# Org Intelligence Layer
+PyJWT
+cryptography
+python-dotenv
+
+# AI Evaluations
+ragas
+deepeval
